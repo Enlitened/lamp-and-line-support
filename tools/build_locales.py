@@ -31,9 +31,11 @@ import json
 import sys
 from pathlib import Path
 
+from more_apps import more_apps
+
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://lampandline.app/"
-SITE_DATE = "2026-11-04"
+SITE_DATE = "2026-12-08"
 APP_ID = "6808235223"
 
 # metadata folder, site folder, hreflang, og:locale, the App Store badge's own
@@ -190,6 +192,7 @@ def page(metadata, entry):
         '    <a href="../bible/" hreflang="en">%s</a>' % esc(words["read"]),
         '    <a href="../support.html" hreflang="en">%s</a>' % esc(words["support"]),
         '    <a href="../privacy.html" hreflang="en">%s</a>' % esc(words["privacy"]),
+        more_apps(lang="en"),
         "  </footer>",
         "</main>",
         "</body>",

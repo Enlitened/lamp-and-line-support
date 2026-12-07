@@ -31,6 +31,12 @@ each page's FAQPage JSON-LD: change one and change the other. `llms.txt` lists
 the hand-written pages; add a new one there, to `sitemap.xml` and to the
 footers.
 
+Every page's footer ends with "More apps by Colin Sergay": a line per other app,
+linking that app's own website. The block is `tools/more_apps.py`;
+`build_bible.py` and `build_locales.py` write it, and each hand-written page
+(the 404 included) carries a copy between `<!-- more-apps -->` markers. Change
+the module, run both scripts and paste the new block into those pages.
+
 `bible/` is the whole Berean Standard Bible, a page per chapter, written by
 `tools/build_bible.py` from the app's Scripture database (stdlib Python 3.9):
 

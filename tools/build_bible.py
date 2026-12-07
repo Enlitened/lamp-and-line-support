@@ -34,10 +34,12 @@ import sqlite3
 import sys
 from pathlib import Path
 
+from more_apps import more_apps
+
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "bible"
 SITE = "https://lampandline.app/"
-SITE_DATE = "2026-10-23"
+SITE_DATE = "2026-12-08"
 APP_ID = "6808235223"
 # One campaign token per kind of page, so App Analytics can tell a download that
 # began on a chapter from one that began on the book list. No script, no SDK.
@@ -373,9 +375,10 @@ def footer(depth, here):
         "  <footer>\n"
         '    <p class="rights">Scripture: the <a href="%s">Berean Standard Bible (BSB), public domain</a>.</p>\n'
         "    %s\n"
+        "%s\n"
         "  </footer>\n"
         "</main>\n</body>\n</html>\n"
-    ) % (LICENCE, "\n    ".join(link for link in links if link))
+    ) % (LICENCE, "\n    ".join(link for link in links if link), more_apps())
 
 
 def offline_card(heading, body, store):
