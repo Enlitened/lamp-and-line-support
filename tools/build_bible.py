@@ -47,6 +47,16 @@ STORE_CHAPTER = ("https://apps.apple.com/app/apple-store/id6808235223"
                  "?pt=129383521&ct=web-chapter&mt=8")
 STORE_BIBLE = ("https://apps.apple.com/app/apple-store/id6808235223"
                "?pt=129383521&ct=web-bible&mt=8")
+# The Psalms open the app's Psalter custom product page instead of the default
+# one (ppid), under their own token, so App Analytics can tell the two apart.
+PSALTER_PPID = "fbff9cb4-4240-4ba6-9a74-a2cae63e3ed1"
+STORE_PSALMS = ("https://apps.apple.com/app/apple-store/id6808235223"
+                "?ppid=%s&pt=129383521&ct=web-psalms&mt=8" % PSALTER_PPID)
+
+
+def store_link(book, default):
+    """The App Store link for a page of this book: the Psalter page for the Psalms."""
+    return STORE_PSALMS if book["usfm"] == "PSA" else default
 LICENCE = "https://berean.bible/licensing.htm"
 # Both CC BY 4.0, so every page that shows them names them.
 CROSS_REFERENCE_SOURCE = "https://www.openbible.info/labs/cross-references/"
@@ -680,7 +690,7 @@ def chapter_page(context, book, number, elements, prev_link, next_link, omitted_
     parts.append(offline_card(
         "Read %s offline" % esc(label),
         APP_PITCH % "poetry set as poetry, notes a tap away",
-        STORE_CHAPTER,
+        store_link(book, STORE_CHAPTER),
     ))
     parts.append(footer(2, "chapter"))
     return "".join(parts)
@@ -716,7 +726,7 @@ def book_page(book, prev_book, next_book):
     parts.append(offline_card(
         "Read %s offline" % esc(book["name"]),
         APP_PITCH % "poetry set as poetry, search across every verse",
-        STORE_BIBLE,
+        store_link(book, STORE_BIBLE),
     ))
     parts.append(footer(2, "book"))
     return "".join(parts)
