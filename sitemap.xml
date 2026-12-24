@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://lampandline.app/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>1.0</priority>
   </url>
   <url>
@@ -32,7 +32,7 @@
   </url>
   <url>
     <loc>https://lampandline.app/bible-in-a-year.html</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
@@ -42,7 +42,7 @@
   </url>
   <url>
     <loc>https://lampandline.app/offline-bible-app.html</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
@@ -52,7 +52,7 @@
   </url>
   <url>
     <loc>https://lampandline.app/daily-psalm-reading-prayer.html</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.7</priority>
   </url>
   <!-- locales: written by tools/build_locales.py -->
